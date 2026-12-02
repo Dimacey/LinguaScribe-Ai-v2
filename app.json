@@ -1,0 +1,41 @@
+{
+  "name": "linguascribe-ai",
+  "description": "Мультимодальна мовна студія LinguaScribe AI: переклад, OCR-сканер, конспекти лекцій, живий діалог, картки слів і SmartGrow AI на базі Gemini.",
+  "options": {
+    "allow-unauthenticated": true,
+    "port": 3000,
+    "http2": false,
+    "memory": "512Mi",
+    "cpu": "1"
+  },
+  "env": {
+    "NODE_ENV": {
+      "value": "production",
+      "required": true
+    },
+    "GUEST_STRICT_MODE": {
+      "value": "true",
+      "required": true
+    },
+    "GEMINI_MODEL_PRIMARY": {
+      "value": "gemini-4-hydrogen",
+      "required": false
+    },
+    "GEMINI_MODEL_FALLBACK": {
+      "value": "gemini-3.1-flash-lite",
+      "required": false
+    },
+    "GEMINI_MODEL_TTS": {
+      "value": "gemini-3.8-flash-lite-tts",
+      "required": false
+    },
+    "GEMINI_API_KEY": {
+      "description": "Серверний ключ Gemini (для dev/тестування через DEVELOPER_ACCESS_TOKEN; у продакшні заблоковано для анонімних гостей)",
+      "required": false
+    },
+    "DEVELOPER_ACCESS_TOKEN": {
+      "description": "Прихований токен розробника для тестування живого Gemini на продакшні без BYOK",
+      "required": false
+    }
+  }
+}

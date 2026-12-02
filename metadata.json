@@ -1,0 +1,11 @@
+{
+  "name": "LinguaScribe AI",
+  "description": "Мультимодальна мовна студія: контекстний переклад, OCR-сканер, запис і конспектування лекцій, живий діалог, картки слів та SmartGrow AI на базі Gemini.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

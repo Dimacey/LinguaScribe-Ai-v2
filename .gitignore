@@ -1,0 +1,22 @@
+# Залежності
+node_modules/
+
+# Збірка
+dist/
+dist-server/
+dev-dist/
+*.tsbuildinfo
+
+# Секрети та локальні змінні
+.env
+.env.*
+!.env.example
+
+# Тимчасові артефакти тестування, бекапи та чату
+.playwright-cli/
+.backups/
+public/assets/aistudio/
+
+# Логи та ОС
+npm-debug.*
+.DS_Store

@@ -1,0 +1,50 @@
+name: QA Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Отримати репозиторій
+        uses: actions/checkout@v4
+
+      - name: Налаштувати Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Встановити залежності
+        run: npm ci
+
+      - name: Перевірити типи TypeScript
+        run: npx tsc --noEmit
+
+      - name: Запустити юніт-тести
+        run: npm test
+
+      - name: Запустити ESLint
+        run: npm run lint
+
+      - name: Зібрати production-бандл
+        run: npm run build
+
+      - name: Перевірити production-сервер і гігієну PWA
+        run: |
+          if grep -q "assets/aistudio" dist/sw.js; then
+            echo "Витік службових ресурсів у Service Worker!"
+            exit 1
+          fi
+          PORT=3100 NODE_ENV=production GUEST_STRICT_MODE=true node dist-server/server.js &
+          SERVER_PID=$!
+          trap "kill $SERVER_PID || true" EXIT
+          sleep 2
+          curl -fsS http://127.0.0.1:3100/api/health | grep -q '"status":"ok"'
+          curl -fsS -X POST http://127.0.0.1:3100/api/ai/translate \
+            -H 'Content-Type: application/json' \
+            -d '{"text":"Hello","fromLang":"en","toLang":"uk"}' | grep -q "translatedText"

@@ -1,0 +1,46 @@
+steps:
+  - name: "gcr.io/cloud-builders/docker"
+    args:
+      - "build"
+      - "-t"
+      - "${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/${_SERVICE}:${SHORT_SHA}"
+      - "."
+
+  - name: "gcr.io/cloud-builders/docker"
+    args:
+      - "push"
+      - "${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/${_SERVICE}:${SHORT_SHA}"
+
+  - name: "gcr.io/google.com/cloudsdktool/cloud-sdk"
+    entrypoint: "gcloud"
+    args:
+      - "run"
+      - "deploy"
+      - "${_SERVICE}"
+      - "--image"
+      - "${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/${_SERVICE}:${SHORT_SHA}"
+      - "--region"
+      - "${_REGION}"
+      - "--platform"
+      - "managed"
+      - "--allow-unauthenticated"
+      - "--port"
+      - "3000"
+      - "--no-use-http2"
+      - "--min-instances"
+      - "0"
+      - "--max-instances"
+      - "1"
+      - "--timeout"
+      - "300"
+      - "--session-affinity"
+      - "--set-env-vars"
+      - "NODE_ENV=production,GUEST_STRICT_MODE=true,GEMINI_MODEL_PRIMARY=gemini-4-hydrogen,GEMINI_MODEL_FALLBACK=gemini-3.1-flash-lite,GEMINI_MODEL_TTS=gemini-3.8-flash-lite-tts"
+
+substitutions:
+  _REGION: "europe-west1"
+  _REPO: "linguascribe"
+  _SERVICE: "linguascribe-ai"
+
+images:
+  - "${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/${_SERVICE}:${SHORT_SHA}"
