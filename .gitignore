@@ -11,6 +11,7 @@ dev-dist/
 .env
 .env.*
 !.env.example
+firebase-applet-config.json
 
 # Тимчасові артефакти тестування, бекапи та чату
 .playwright-cli/

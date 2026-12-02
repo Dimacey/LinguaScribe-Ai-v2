@@ -64,13 +64,6 @@ export function PrivacyModal({ visible, onClose }: PrivacyModalProps) {
             передаються на обробку лише під час виконання вашої дії.
           </li>
           <li>
-            <strong>Резервна копія на Google Drive:</strong> за вашим бажанням
-            дані зберігаються лише у видимій теці «LinguaScribe AI» (
-            <span className="font-mono text-xs">drive.file</span>); токен
-            доступу не записується в <code>localStorage</code> і зберігається
-            лише в оперативній пам’яті вкладки.
-          </li>
-          <li>
             <strong>Аналітика без cookie:</strong> рахується лише сумарна
             кількість переходів між вкладками без збереження персональних даних.
           </li>

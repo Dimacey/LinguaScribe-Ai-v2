@@ -55,10 +55,6 @@ import {
   updateTtsPreferences,
   type TtsStatusSnapshot,
 } from './services/tts';
-import {
-  subscribeDriveAuth,
-  type DriveAuthSnapshot,
-} from './services/googleDriveSync';
 import { shouldShowByokPrompt } from './utils/developerAccess';
 import type {
   CameraDraft,
@@ -250,7 +246,6 @@ export default function App() {
   const [ttsSnapshot, setTtsSnapshot] = useState<TtsStatusSnapshot>(() =>
     getTtsSnapshot()
   );
-  const [driveAuth, setDriveAuth] = useState<DriveAuthSnapshot | null>(null);
   const [isKeyModalOpen, setIsKeyModalOpen] = useState(false);
   const [isVoiceModalOpen, setIsVoiceModalOpen] = useState(false);
   const [isBackupModalOpen, setIsBackupModalOpen] = useState(false);
@@ -299,12 +294,10 @@ export default function App() {
       }
     });
     const unsubscribeTts = subscribeTtsSnapshot(setTtsSnapshot);
-    const unsubscribeDrive = subscribeDriveAuth(setDriveAuth);
     return () => {
       window.removeEventListener('hashchange', refreshPolicy);
       unsubscribeProvider();
       unsubscribeTts();
-      unsubscribeDrive();
     };
   }, []);
 
@@ -673,17 +666,11 @@ export default function App() {
             <button
               type="button"
               onClick={() => setIsBackupModalOpen(true)}
-              className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                driveAuth?.hasAccessToken
-                  ? 'border-teal-500/50 bg-teal-500/20 text-teal-100 hover:bg-teal-500/30'
-                  : 'border-slate-700/80 bg-slate-900 text-slate-200 hover:bg-slate-800'
-              }`}
-              title="Експорт JSON і синхронізація з Google Drive"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-900 px-2.5 py-1.5 text-xs font-medium text-slate-200 hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              title="Експорт та відновлення локальної резервної копії JSON"
             >
               <Database className="h-3.5 w-3.5 text-teal-400" />
-              <span>
-                {driveAuth?.hasAccessToken ? 'Бекап · Drive' : 'Бекап'}
-              </span>
+              <span>Бекап</span>
             </button>
 
             <button
@@ -829,10 +816,9 @@ export default function App() {
                   Оберіть зручний режим роботи LinguaScribe AI
                 </div>
                 <p className="leading-relaxed">
-                  Можна працювати безкоштовно з локальним збереженням і голосом
-                  браузера, підключити хмарне збереження у видиму теку{' '}
-                  <strong>«LinguaScribe AI»</strong> на Google Drive або додати
-                  ключ Gemini (BYOK) для живого озвучення{' '}
+                  Можна працювати безкоштовно з локальним збереженням у браузері
+                  й голосом браузера або додати власний ключ Gemini (BYOK) для
+                  живого озвучення{' '}
                   <strong className="text-indigo-700">Gemini HD</strong> (витрачає
                   вашу квоту).
                 </p>
@@ -844,16 +830,6 @@ export default function App() {
                   className="rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-800 cursor-pointer whitespace-nowrap"
                 >
                   Почати локально
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    dismissOnboarding();
-                    setIsBackupModalOpen(true);
-                  }}
-                  className="rounded-lg border border-teal-200 bg-teal-50 px-3 py-1.5 text-xs font-semibold text-teal-800 hover:bg-teal-100 cursor-pointer whitespace-nowrap"
-                >
-                  Google Drive
                 </button>
                 <button
                   type="button"

@@ -16,7 +16,6 @@
     "dotenv": "^16.4.7",
     "esbuild": "^0.28.2",
     "express": "^4.21.2",
-    "firebase": "^13.4.0",
     "jspdf": "^4.2.1",
     "lucide-react": "^1.81.0",
     "modern-screenshot": "^4.7.0",

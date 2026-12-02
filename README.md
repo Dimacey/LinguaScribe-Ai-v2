@@ -7,10 +7,10 @@
 ![PWA Ready](https://img.shields.io/badge/PWA-Офлайн_готовий-10B981)
 ![Cloud Run](https://img.shields.io/badge/Cloud_Run-0_витрат_у_простої-4285F4)
 
-[![Розгорнути в Cloud Run](https://deploy.cloud.run/button.svg)](https://deploy.cloud.run?git_repo=https://github.com/Dimacey/LinguaScribe-Ai)
-[![Відкрити в GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/Dimacey/LinguaScribe-Ai)
+[![Розгорнути в Cloud Run](https://deploy.cloud.run/button.svg)](https://deploy.cloud.run?git_repo=https://github.com/Dimacey/LinguaScribe-Ai-v2)
+[![Відкрити в GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/Dimacey/LinguaScribe-Ai-v2)
 
-> **Примітка щодо кнопок швидкого запуску:** посилання вище ведуть на репозиторій `Dimacey/LinguaScribe-Ai`. Якщо ви створюєте форк або публікуєте проєкт під іншою назвою, оновіть шлях репозиторію в `README.md`.
+> **Примітка щодо кнопок швидкого запуску:** посилання вище ведуть на репозиторій `Dimacey/LinguaScribe-Ai-v2`. Якщо ви створюєте форк або публікуєте проєкт під іншою назвою, оновіть шлях репозиторію в `README.md`.
 
 **LinguaScribe AI** — мультимодальна мовна студія нового покоління для перекладу тексту, розпізнавання фото (OCR), запису та конспектування лекцій, живого двостороннього діалогу, вивчення лексики через картки слів і мовного розбору **SmartGrow AI**.
 
@@ -83,16 +83,14 @@ npm run dev
 - `cloudbuild.yaml` — пайплайн автоматичної збірки й публікації в Cloud Run.
 - `app.json` — конфігурація для кнопки **Deploy to Cloud Run**.
 
-### Кроки в Google Cloud Console перед першим деплоєм
+### Кроки в Google Cloud перед деплоєм
 
-1. Активуйте платіжний акаунт (**Billing / Free Trial**) для вашого проєкту Google Cloud (обов’язкова вимога для запуску Cloud Run і Artifact Registry навіть у межах безплатного ліміту).
-2. Увімкніть 3 API для деплою: **Cloud Run Admin API**, **Cloud Build API** та **Artifact Registry API** (або виконайте в Cloud Shell: `gcloud services enable run.googleapis.com cloudbuild.googleapis.com artifactregistry.googleapis.com`).
-3. У налаштуваннях сервісу Cloud Run (*Edit & deploy new revision → Variables & Secrets*) додайте дві секретні змінні без збереження їх у Git:
+1. Для публікації безпосередньо з GitHub або через Cloud Build у Google Cloud потрібно ввімкнути платіжний акаунт і 3 API: **Cloud Run Admin API**, **Cloud Build API** та **Artifact Registry API** (`gcloud services enable run.googleapis.com cloudbuild.googleapis.com artifactregistry.googleapis.com`), або розгорнути застосунок напряму через кнопку **Publish** у Google AI Studio на проєкт без прив’язки OAuth/Firebase.
+2. У налаштуваннях сервісу Cloud Run (*Variables & Secrets*) за потреби додайте дві секретні змінні без збереження їх у Git:
    - `GEMINI_API_KEY` — ваш серверний ключ Gemini;
    - `DEVELOPER_ACCESS_TOKEN` — ваш довільний секретний токен для доступу до живого Gemini через `#dev-token=<ТОКЕН>` (при `GUEST_STRICT_MODE=true` анонімні гості все одно залишаються на локальному рушії з 0 витрат вашої квоти).
-4. Після першого деплою скопіюйте виданий URL сервісу (`https://...run.app`) і додайте його в **Firebase Console → Authentication → Settings → Authorized domains**, щоб на ньому працював ваш персональний вхід у Google Drive Sync.
 
-> **Примітка щодо репозиторіїв:** цей репозиторій (`Dimacey/LinguaScribe-Ai`) призначено для повної продакшн-версії (`Версія 2` + перемикач на `Класичну v1`), а окремий класичний приклад може залишатися у власному репозиторії (`LinguaScribe-Ai-v1`).
+> **Примітка щодо репозиторіїв:** цей репозиторій (`Dimacey/LinguaScribe-Ai-v2`) призначено для повної продакшн-версії (`Версія 2` + перемикач на `Класичну v1`), а окремий класичний приклад може залишатися у власному репозиторії (`LinguaScribe-Ai-v1`).
 
 ---
 

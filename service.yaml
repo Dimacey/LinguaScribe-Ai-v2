@@ -16,7 +16,7 @@ spec:
       containerConcurrency: 40
       timeoutSeconds: 300
       containers:
-        - image: gcr.io/PROJECT_ID/linguascribe-ai:latest
+        - image: gcr.io/dulcet-generator-0pz3c/linguascribe-ai:latest
           ports:
             - name: http1
               containerPort: 3000
